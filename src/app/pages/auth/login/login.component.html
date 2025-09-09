@@ -1,0 +1,72 @@
+<div class="flex gap-8 min-h-screen px-15 py-6 bg-base-300">
+  <!-- Lado Izquierdo: Imagen -->
+  <div class="lg:flex lg:w-1/2 bg-gray-200 shadow-lg">
+    <img src="assets/img/logo_geologia.png" alt="Login Illustration"
+      class="object-cover w-full h-full" />
+  </div>
+
+  <!-- Lado Derecho: Formulario -->
+  <div class="lg:flex w-full lg:w-1/2 items-center justify-center bg-base-100">
+    <div class="w-full max-w-md p-8 rounded-lg shadow-lg ">
+      <!-- Logo -->
+      <div class="text-center mb-6">
+        <h1 class="text-3xl font-bold text-primary">GeoCursos</h1>
+        <p class="text-gray-500 mt-2">Inicia sesión para continuar</p>
+      </div>
+
+      <!-- Formulario -->
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="space-y-5">
+        <!-- Email -->
+        <div>
+          <label for="email" class="block text-sm font-medium text-gray-700">Correo electrónico</label>
+          <input id="email" type="email" formControlName="email" placeholder="ejemplo@correo.com"
+            class="input input-bordered w-full mt-1"
+            [class]="{ 'input-error': loginForm.get('email')?.invalid && loginForm.get('email')?.touched }" />
+
+          @if (loginForm.get('email')?.invalid && loginForm.get('email')?.touched) {
+          <p class="text-red-500 text-xs mt-1">
+            Ingresa un correo válido.
+          </p>
+          }
+
+        </div>
+
+        <!-- Password -->
+        <div>
+          <label for="password" class="block text-sm font-medium text-gray-700">Contraseña</label>
+          <input id="password" type="password" formControlName="password" placeholder="********"
+            class="input input-bordered w-full mt-1"
+            [class]="{ 'input-error': loginForm.get('password')?.invalid && loginForm.get('password')?.touched }" />
+
+          @if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {
+          <p class="text-red-500 text-xs mt-1">
+            La contraseña es requerida.
+          </p>
+          }
+
+        </div>
+
+        <!-- Botón de inicio de sesión -->
+        <button type="submit" [disabled]="loginForm.invalid"
+          class="btn btn-primary w-full mt-4 disabled:opacity-50 disabled:cursor-not-allowed">
+          Iniciar Sesión
+        </button>
+      </form>
+
+      <!-- Divider -->
+      <div class="divider my-6">O</div>
+
+      <!-- Botón de Google -->
+      <button class="btn btn-outline w-full flex items-center justify-center gap-2 hover:bg-gray-100">
+        <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" class="w-5 h-5" />
+        Iniciar con Google
+      </button>
+
+      <!-- Link de registro -->
+      <p class="text-center text-gray-600 text-sm mt-6">
+        ¿No tienes cuenta?
+        <a routerLink="/registro" class="text-primary hover:underline">Regístrate</a>
+      </p>
+    </div>
+  </div>
+</div>

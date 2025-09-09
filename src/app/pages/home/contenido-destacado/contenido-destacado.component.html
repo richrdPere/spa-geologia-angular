@@ -1,0 +1,50 @@
+<div class="px-16 md:px-25 py-10">
+  <!-- Título y botón -->
+  <div class="flex items-center justify-between mb-6">
+    <h2 class="text-4xl font-light">
+      Contenido <span class="font-bold text-primary">destacado</span>
+    </h2>
+    <button class="border border-gray-400 px-4 py-2 rounded hover:bg-gray-200 transition">
+      VER TODOS
+    </button>
+  </div>
+
+  <!-- Grid de publicaciones -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    @for (pub of publicaciones; track $index) {
+    <div class="flex gap-4 border-b pb-4">
+      <!-- Imagen -->
+      <div class="w-40 flex-shrink-0">
+        <img [src]="pub.imagen" [alt]="pub.titulo" class="w-full h-28 object-cover rounded" />
+      </div>
+
+      <!-- Contenido -->
+      <div class="flex flex-col justify-between">
+        <p class="text-xs font-bold text-gray-600 uppercase">Publicación</p>
+        <h3 class="text-lg font-semibold text-gray-900 line-clamp-2">
+          {{ pub.titulo }}
+        </h3>
+        <p class="text-gray-600 text-sm mt-1 line-clamp-3">
+          {{ pub.descripcion }}
+        </p>
+        <a (click)="abrirDetalle(pub)" class="text-orange-600 font-medium mt-2 hover:underline cursor-pointer">
+          Ver Más
+        </a>
+      </div>
+    </div>
+    }
+  </div>
+
+  <!-- Modal para mostrar detalle -->
+  @if (publicacionSeleccionada) {
+  <div class="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50">
+    <div class="bg-white rounded-lg shadow-lg max-w-3xl w-full p-6 relative">
+      <button (click)="cerrarDetalle()" class="absolute top-3 right-3 text-gray-600 hover:text-gray-900 text-2xl">
+        &times;
+      </button>
+      <app-publicacion-detalle [data]="publicacionSeleccionada"></app-publicacion-detalle>
+    </div>
+  </div>
+  }
+
+</div>

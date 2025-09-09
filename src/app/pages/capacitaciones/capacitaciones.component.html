@@ -1,0 +1,37 @@
+<section class="py-10 md:px-21 min-h-screen bg-base-300 px-9">
+
+  <div class="container bg-base-100 p-10 mx-auto rounded-lg">
+    <h1 class="text-3xl font-bold text-primary text-center mb-8">
+      Capacitaciones Disponibles
+    </h1>
+
+    <!-- Grid de capacitaciones -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      @for (cap of capacitaciones; track $index) {
+      <div class="card bg-base-200 shadow-xl hover:shadow-2xl transition-shadow duration-300">
+        <figure>
+          <img [src]="cap.imagen" [alt]="cap.titulo" class="h-48 w-full object-cover" />
+        </figure>
+        <div class="card-body">
+          <h2 class="card-title text-lg text-primary">{{ cap.titulo }}</h2>
+          <p class="text-sm ">{{ cap.descripcion }}</p>
+
+          <div class="mt-3">
+            <p class="text-sm"><strong>Instructor:</strong> {{ cap.instructor }}</p>
+            <p class="text-sm"><strong>Fecha:</strong> {{ cap.fecha }}</p>
+            <p class="text-sm"><strong>Duración:</strong> {{ cap.duracion }}</p>
+          </div>
+
+          <div class="card-actions justify-end mt-4">
+            <button class="btn btn-primary btn-sm">Inscribirme</button>
+            <button class="btn btn-outline btn-sm">Ver más</button>
+          </div>
+        </div>
+      </div>
+      }
+
+    </div>
+
+  </div>
+
+</section>

@@ -1,0 +1,26 @@
+<div class="max-w-4xl mx-auto bg-white p-8 rounded-lg shadow-lg space-y-6">
+  <h1 class="text-3xl font-semibold text-gray-800">{{ data.titulo }}</h1>
+
+  @if (data.autores || data.fecha) {
+  <div class="text-sm text-gray-500 flex flex-wrap gap-4">
+    @if (data.autores) {<span>Autores: {{ data.autores }}</span>}
+
+    @if (data.fecha) {<span>Fecha: {{ data.fecha }}</span>}
+
+
+  </div>
+  }
+
+
+  <div class="prose prose-lg text-gray-700" [innerHTML]="data.contenido"></div>
+
+
+  @if (data.enlace) {
+  <div class="mt-6">
+    <a [href]="data.enlace" target="_blank" class="btn btn-outline btn-primary">
+      Descargar PDF
+    </a>
+  </div>
+  }
+
+</div>
